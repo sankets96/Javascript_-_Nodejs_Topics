@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> This is Practise Tutorial</h1>
+    <h4>For stop settimout</h4>
+    <buttton id="submit" type="submit">Submit</buttton>
+
+    <h4>SetInterval</h4>
+    <buttton id="start" type="submit">Start</buttton>
+    <buttton id="stop" type="submit">Stop</buttton>
+
+
+    <script>
+        let reffrence = setTimeout((str)=>{
+                console.log(`${str} this is me`)
+        },3000,"sanket")
+        document.querySelector("#submit").addEventListener("click",()=>{
+            clearTimeout(reffrence)
+            console.log('clear timeout')
+        })
+
+        //setiterval
+
+        let reffrence2;
+        document.querySelector("#start").addEventListener("click",()=>{
+            reffrence2 = setInterval((str)=>{
+                console.log(`${str} set iterval this is me`)
+        },1000,"sanket")
+        })
+
+        document.querySelector("#stop").addEventListener("click",()=>{
+            clearInterval(reffrence2)        })
+
+
+    </script>
+</body>
+</html>

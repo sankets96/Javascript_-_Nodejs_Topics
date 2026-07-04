@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="orange">Orange</button>
+    <button id="green">Green</button>
+    
+    <script>
+        //target to when onlick orange the bg color turns into range when tap to green then turns into green
+        // document.getElementById('orange').onclick=function(){
+        //     document.body.style.backgroundColor='orange'
+        // }
+        // document.getElementById('green').onclick=function(){
+        //     document.body.style.backgroundColor='green'
+        // }
+
+        //when u have lots of color then this above loggic is fail it can fix by using lexicalscope and closures
+        // function handler(color){
+        //     document.body.style.backgroundColor=`${color}`
+        // }
+        // document.getElementById('orange').onclick=handler
+        // document.getElementById('green').onclick=handler
+        //this is also fail
+        //  document.getElementById('orange').onclick=handler('orange')
+        // document.getElementById('green').onclick=handler('green')
+        function handler(color){
+            return function(){
+                document.body.style.backgroundColor=`${color}`
+            }
+        }
+         document.getElementById('orange').onclick=handler('orange')
+        document.getElementById('green').onclick=handler('green')
+
+
+    </script>
+</body>
+</html>

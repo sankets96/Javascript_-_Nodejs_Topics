@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Random color generator</h1>
+    <button id="start" type="submit">Start</button>
+    <button id="stop" type="submit">Stop</button>
+
+
+
+    <script>
+        const randomcolor = function(){
+            const hex = "0123456789ABCDEF";
+            let color = "#";
+            for(let i=0;i<6;i++){
+                color += hex[Math.floor(Math.random()*16)];
+            }
+            return color;
+        }
+        console.log(randomcolor());
+        let interval;
+        document.querySelector('#start').addEventListener("click",()=>{
+
+                interval = setInterval(()=>{
+                        console.log("setinterval")
+                        document.body.style.backgroundColor=randomcolor()
+                },2000)
+        },false)
+
+        document.querySelector('#stop').addEventListener("click",()=>{
+                clearInterval(interval)
+                document.body.style.backgroundColor='#ffffff'
+                interval = null
+
+        },false)
+
+    </script>
+</body>
+</html>

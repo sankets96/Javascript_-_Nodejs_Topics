@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Bind</h1>
+    <button id="btn">Click Me</button>
+    <script>
+
+        class Ract{
+            constructor(name,port){
+                this.name= name,
+                this.port = port
+
+                //requiremet is when button is clieked then we got reffrence of that button
+                document.querySelector('#btn').addEventListener("click",this.setdata().bind(this))
+            }
+
+            setdata(){
+                console.log("setdata")
+                console.log(this)     //this has reffence
+                console.log(this.name)
+
+            }
+        }
+
+        const p1 =new React("sanket",12)
+
+    </script>
+    
+</body>
+</html>

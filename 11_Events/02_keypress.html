@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="name" placeholder="Enter" />
+     <input type="text" id="num" placeholder="Enter the number only" />
+
+    <script >
+        document.getElementById('name').addEventListener("keypress",(e)=>{
+            console.log("key pressed is ",e.key)
+        })
+        document.getElementById('num').addEventListener("keydown",(e)=>{
+            if(!/[0-9]/.test(e.key) && e.key !=="Backspace"){
+                e.preventDefault()
+            }
+            console.log("key pressed is ",e.key)
+        })
+    </script>
+</body>
+</html>
